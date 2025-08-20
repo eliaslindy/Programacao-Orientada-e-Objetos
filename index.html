@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Herança em JavaScript Carros</title>
+<style>
+body {
+ font-family:Arial, sans-serif;
+ padding: 20px;
+}
+.info {
+background-color: #45a8ff;
+padding: 15px;
+border-radius: 10px;
+margin-top: 10px;
+}
+</style>
+</head>
+<body>
+
+<h1>Desafio de Herança: Classe Carro</h1>
+
+<button onclick="mostrarCarros ()">Exibir Informações dos Carros</button>
+
+<div id="resultado" class="info"></div>
+
+<script>
+
+// Classe Carro
+
+class Carro { 
+
+constructor (marca, modelo) {
+this.marca=marca;
+this.modelo=modelo;
+}
+toString() {
+
+return this.exibir_info();
+}
+}
+
+// Classe CarroEletrico que herda de Carro
+
+class CarroEletrico extends Carro {
+
+constructor (marca, modelo, autonomia_bateria) {
+
+super (marca, modelo);
+
+// chama o construtor da classe pai
+
+this.autonomia_bateria=autonomia_bateria;
+}
+exibir_info() {
+
+return "Carro Elétrico: $[this.marca) Modelo: $(this.modelo)-Autonomia: $ (this.autonomia_bateria) km';
+}
+toString() {
+
+return this.exibir_info();
+}
+}
+
+// Função para criar e exibir os carros
+
+function mostrarCarros() {
+
+const carrol = new Carro ("Toyota", "Corolla");
+const carro2=new CarroEletríco("Tesla", "Model 3", 450);
+
+const resultado='
+<p>${carro1}</p> 
+<p>${carro2}</p>
+'
+
+
+document.getElementById("resultado").innerHTML = resultado; 
+}
+</script>
+
+</body>
+
+</html>
